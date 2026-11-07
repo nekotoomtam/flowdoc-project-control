@@ -222,4 +222,4 @@ G4/G5 เริ่ม thin host/corpus harness ได้หลัง G1 แต�
 - Global completion/total memory deadlines ต้องล็อกกับ corpus ที่ถูกต้องตามขอบเขต Core ก่อน implementation; การไม่มีตัวเลขนี้ยังไม่ใช่สิทธิประกาศ performance PASS
 - ตัวทดลองเดิมเก็บเป็น reproduction/evidence; ไม่ใช้เป็น production skeleton และไม่ promote แผนนี้เป็น release/compatibility readiness
 
-**Next authorized work:** แผนนี้ส่งกลับให้เจ้าของพิจารณาเท่านั้น เมื่อเริ่ม implementation ให้เริ่ม G0/G1 และแยกการตัดสินใจ Core contract ออกจากการเพิ่ม UI. รอบเขียนแผนนี้ไม่มี product behavior changes.
+**Authorization update 2026-11-07:** เจ้าของอนุญาตให้เริ่มล็อก G0/G1 ก่อนแก้ Core ทีละขั้น ดู [contract/corpus candidate และขอบเขตผลตรวจ](flowdoc-interactive-contract-g0g1-2026-11-07.md). การอนุญาตนี้ไม่ใช่การรับรอง performance, session runtime หรือ G2–G6; คงหลักฐาน long-input failure ไว้จนมีผลใหม่ครอบคลุมจริง.
