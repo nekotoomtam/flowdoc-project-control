@@ -197,3 +197,85 @@ tests/layout`. Verification must not set FLOWDOC_UPDATE_CORPUS. Explicit lock
 regeneration is an implementation action, requires diff review and a new clean
 verification run. `node contracts/check-session-gate.mjs` without an adapter
 must exit 1, not skip or pass.
+
+## Authorized continuation: native/WASM baseline and measurement, 2026-11-07
+
+Owner explicitly authorized the next inline slice: baseline the locked corpus,
+then improve Core measurement step by step while preserving real Engine lines.
+Role: Product Implementation Agent / Evidence Reviewer; execution IDs N/A.
+Candidate now uses the previously clean managed worktree
+`C:/Users/nekot/.codex/worktrees/flowdoc-layout-contract/flowdoc-core`, branch
+`codex/measurement-kernel`, based on `ec6ce6c`.
+Scope: baseline harness, measurement/runtime code and affected tests; no live
+frontend/Service/release changes, no frozen-corpus relaxation. Document budget:
+this continuation only. Proof budget: one full baseline, bounded diagnostic
+runs, regressions before each kernel change, same-corpus comparison and affected
+tests/build, one final review. Existing old Current Truth Snapshot is not used
+as current runtime truth. The real Oracle lab already authorized by the owner
+hosts isolated disposable test containers; production services stay untouched.
+
+Ruling: use the existing pinned WASM Rust wrapper strictly as a measurement
+adapter, load arbitrary locked corpus and actual Engine generation pipeline,
+and preserve unsupported-font/errors as outcomes. No UAT binding or layout
+projection is used. This does not promote the spike adapter into a public Core
+browser package. Ruling: external per-case watchdogs preserve timeout results;
+no timing-out case is removed from coverage or called parity PASS.
+
+### Measurement slice result (Core candidate `86d8d4d`)
+
+The baseline above is now collected; earlier pending statements are retained as
+history. Evidence is repository-owned JSON in Core
+`tests/evidence/interactive-kernel-20261107/`: manifest, raw baseline/candidate/
+diagnostic reports and executable comparison result. Inputs remain the locked
+93-case corpus (SHA-256
+`c3cf60791b8f45e84bcfff9314fd3b1ee1a22d6d57a9890fbef42c61e36657b7`).
+Oracle tests used the pinned image recorded in the manifest, 2 CPU / 2 GiB,
+network disabled; these are batch kernel results, not reference Windows or
+physical typing acceptance.
+
+- Baseline: 91 native/WASM outcome pairs exact; unbroken 16,384 and 65,536 UTF-16
+  units timed out in both modes at 5 s and 15 s respectively.
+- Step 1 removed repeated full-text byte scans and per-glyph cluster searches.
+  The 4,096-unit case improved, but the two long cases still timed out. This
+  intermediate improvement was not accepted as a long-text fix.
+- Step 2 reuses advance/ink ranges only at Rustybuzz-certified safe boundaries,
+  with numeric ambiguity, unsafe clusters and changed script properties falling
+  back to original shaping. Exact emitted-line shaping and sequential
+  first-failure wrapping remain authoritative. The Core-owned WASM measurement
+  adapter uses the same Rustybuzz/ICU versions and a single UTF-16 conversion walk.
+- Final: all 93 native/WASM outcomes exact and all timing budgets met; all 91
+  previously completed baseline pairs unchanged. Per mode this means 79 renders,
+  5 preserved missing-font Engine errors and 9 rejected definitions/data. Errors
+  are not successful rendering. The two old timeouts have no completed old
+  Engine output, so only candidate native/WASM equality is established for them.
+- Unbroken 65,536 units: native 1,095 ms / WASM 1,858 ms, 27 pages. Shape work
+  fell to 65,660 units over 3 calls. Across 4,096–65,536 units, doubling input
+  increased shaped work by 1.98–2.00, below the locked 2.5 growth threshold.
+- Eight separate impact probes all rendered with exact native/WASM output,
+  including bold/italic and a 65,536-unit row-group cell spanning 62 pages
+  (1,308 / 2,059 ms). Six source-owner assertions verified exact reconstructed
+  text at the intended source/group/item. This proves batch mapping, not live
+  edit routing or caret retention. Peak Node RSS in diagnostics was about
+  708 MiB; no memory-soak acceptance is inferred.
+
+Verification: build PASS; Windows suite 1,022 PASS / 20 Linux-only skipped.
+The 20 affected Linux checks passed using the actual candidate native binary.
+The legacy-protocol check initially lacked its fixture; a service 0.5.2 helper
+was unsuitable because it already supported the protocol. The actual CLI-only
+helper was built from historical `1aeacd0` with locked dependencies; the two
+integration checks then passed, reusing the other 18 passing checks. This narrow
+historical read supplied a test prerequisite, not current product authority.
+Decoder/range regressions were observed failing before fixes. Independent final
+review identified the neutral-only substring property risk; conservative fallback
+and a regression were added before the final suite and corpus run. No review
+finding is deferred. The report comparator also rejects a missed deadline.
+
+Ruling: accept this bounded measurement improvement and preserve its baseline.
+Do not mark the interactive foundation complete: old bundled runtimes still use
+the compatible fallback, and the new native/WASM assets are test artifacts, not
+a promoted package. Worker/resumable scheduling, bounded cancellation, incremental
+layout and frontend integration remain later slices. Real continuous Thai typing,
+IME, selection/caret, scroll restoration, print-surface parity and full memory
+acceptance remain unverified. No frontend, Service, release, root API, package
+promotion or system-map change occurred. Next work must address resumable work
+before using these batch timings as an interactive responsiveness claim.
