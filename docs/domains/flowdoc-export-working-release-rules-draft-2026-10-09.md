@@ -1,6 +1,8 @@
 # FlowDoc Export — กติกาทำงานและออกรุ่น
 
-> **สถานะล่าสุด 2026-11-05:** ถอน Core/Service v0.6.0 ตามคำสั่งเจ้าของแล้ว
+> รุ่นปัจจุบันดูที่ [ชุด FlowDoc วันที่ 2026-12-04](#ชุด-flowdoc-วันที่-2026-12-04)
+
+> **บันทึกเดิม 2026-11-05:** ถอน Core/Service v0.6.0 ตามคำสั่งเจ้าของแล้ว
 > คืน `release` ทั้ง local/origin เป็น v0.5.2 และลบ tag v0.6.0;
 > เก็บโค้ด แพ็กเกจ และผล lab เป็น candidate โดยไม่ติดตั้งหรือเปลี่ยนระบบเดิม
 > บันทึกการเผยแพร่ด้านล่างเป็นประวัติที่ถูกแทนที่ด้วยสถานะนี้
@@ -252,3 +254,30 @@ FlowDocMake0.4.0-candidate.2 passes actual Oracle-lab MCP/PDF/API checks; it is
 not released or installed. Existing client connection is separately unavailable.
 No original-data migration/service stop, installation, npm/container publication
 or GitHub Release-page creation occurred. Release permission is not deployment.
+
+## ชุด FlowDoc วันที่ 2026-12-04
+
+Frontend ใช้ `0.1.1` สำหรับสาขา `release` ครั้งแรกและเพิ่มคู่มือ build/ติดตั้ง
+ไฟล์หน้าบ้านทั้ง 71 ไฟล์ตรงกับชุด `0.1.0` ที่ออกไว้ก่อนหน้า
+
+| ส่วน | ซอร์สที่ตรวจ | Snapshot | รุ่นที่ใช้ |
+| --- | --- | --- | --- |
+| [Frontend](https://github.com/nekotoomtam/flowdoc-fontend/releases/tag/v0.1.1) | `5911e14` | `aac76d0` | `v0.1.1` |
+| [Core](https://github.com/nekotoomtam/flowdoc-core/tree/v0.6.1) | `898259a` | `ca6e8f9` | `v0.6.1` |
+| [Service](https://github.com/nekotoomtam/flowdoc-service/tree/v0.6.1) | `b283565` | `cb90b3a` | `v0.6.1` |
+| [FlowDocMake](https://github.com/nekotoomtam/flowdoc-project-control/releases/tag/flowdocmake-v0.4.0) | `59b4299` | ดูจาก annotated tag | `flowdocmake-v0.4.0` บน `release/flowdocmake` |
+
+ชุดนี้ใช้ Core archive SHA-256
+`024dd582926e35fdd3b8362c7eae81a81ded45000dc255799485c22c189ae27b`
+จาก manifest ที่ตรึงไว้ใน Service โดย Browser Worker ใช้ซอร์ส Core ชุดเดียวกัน
+
+- Frontend build และ 45 tests ผ่าน Core นำผล 776 tests บน Linux มาใช้ตามความเท่าเดิมของโค้ดและ runtime files ในแพ็กเกจ
+- Preview บนฐานแยกจัดหน้าในเบราว์เซอร์และส่งออก PDF/Word ได้ในกรณี Eagletainer ปกติ การทดสอบกรอบผู้รับ 670 ตัวอักษรได้จุดตัดบรรทัดตรงกัน 14 บรรทัดใน Preview/Service/PDF ส่วน Word คืน `DOCX_CAPABILITY_UNSUPPORTED` เมื่อเกินงบหัวกระดาษ
+- ซ้อมอัปเกรดจาก Service 0.6.0 ที่ migration 031 ถึง 055 ผ่าน 24 migration รันซ้ำไม่มีรายการเพิ่ม เทมเพลตกับอัปโหลดที่ไม่มีเจ้าของเข้า Workspace A ค่าเวอร์ชันเดิมที่ปักไว้ยังอยู่ ทดสอบล็อกอินเจ้าของ สิทธิ์ EzySuite ออก PDF จากโครงเดิม และการปฏิเสธงานคิวที่ตรึง Core คนละชุด
+- FlowDocMake เปิดจากแพ็กเกจที่ย้ายตำแหน่งได้ ตรวจ Core และ Service จากอิมเมจที่รันจริง พบ 22 MCP tools แล้วสร้าง ตรวจ บันทึกร่าง Model 20 และดาวน์โหลด PDF หนึ่งหน้าที่ตรวจภาพแล้ว
+
+ก่อนติดตั้ง ให้ใช้ [คู่มืออัปเกรด Service](https://github.com/nekotoomtam/flowdoc-service/blob/v0.6.1/docs/usage.md#อัปเกรดจาก-migration-031-เป็น-055)
+คู่กับ [คู่มือ Frontend](https://github.com/nekotoomtam/flowdoc-fontend/blob/v0.1.1/README.md)
+และคู่มือใน ZIP ของ FlowDocMake งานคิวและการตรวจฟอนต์ที่ยังอ้าง Core รุ่นเดิม
+ต้องจัดการก่อนสลับอิมเมจ ฐาน ไฟล์ และการตั้งค่าที่จะกู้กลับต้องมาจากชุดสำรองเดียวกัน
+การรับรองในรอบนี้ครอบคลุมชุดทดสอบแยก การติดตั้ง OVH ต้องมีการตรวจหลังสลับรุ่นกับข้อมูลของเครื่องนั้น
