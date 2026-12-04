@@ -7,6 +7,23 @@ Owner: Project Control; documentation synthesis ตามคำขอผู้�
 recordแผนเดิม. ไม่เปลี่ยนCore/Service/runtime/ข้อมูลผู้ใช้; ไม่มีpublish.
 Execution IDsไม่เกี่ยวข้องกับงานinlineนี้. ไม่ปรับDOCUMENT_MAPหรืออ้างglobal readiness.
 
+## Paper Editor development integration — 2026-12-04
+
+ขอบเขตคือการแก้โครงบนกระดาษจากชุดทดลอง 5443 รวมถึง Preview และการออก
+PDF/DOCX ผ่าน Service จากชุดซอร์สที่สร้างทดสอบบน PostgreSQL สำเนาที่พอร์ต 5544
+Frontend ใช้ [8e1806f](https://github.com/nekotoomtam/flowdoc-fontend/commit/8e1806fb5781da1b3da02197bf9b848d93e56ed1)
+และ Service ใช้ [d3f5b15](https://github.com/nekotoomtam/flowdoc-service/commit/d3f5b15ad13d1a109f15547b0f42e99e0f765c8b)
+Core development อยู่ที่ caad705 โดยทั้ง Worker และแพ็กเกจ Service ใช้ซอร์ส
+[0d1e0a5](https://github.com/nekotoomtam/flowdoc-core/commit/0d1e0a5a88c51ab4ba066f364c28b4e47015224e)
+แพ็ก Service ตรวจ SHA-256 เป็น
+`c0375d3e5940bfd465a965d9f52c8ef8276a5ffbc1ba3781a61d331fa0a5d6a8`
+
+- Core ผ่าน 40 เคสด้าน Word pagination และกรอบในหัว–ท้ายกระดาษ
+- Frontend สร้างได้และผ่าน 41 เคส ส่วน Service ผ่าน 13 เคสใน Linux กับฐานสำเนา
+- เบราว์เซอร์สร้าง บันทึก และเปิดโครงเปล่าจากคลังได้ เปิดแผงจัดการโดยกระดาษยังอยู่ในพื้นที่ของตัวเอง ดับเบิลคลิกปรับกรอบของ Eagletainer พร้อมเส้นช่วยจัดแนว และพิมพ์แทรกหรือลบใน SRS ที่หน้าปกและหน้าสารบัญโดยรักษาหน้าและเคอร์เซอร์
+- โครงตัวอย่าง Eagletainer และ SRS ผ่านบันทึกร่างและกรอกใน Preview โดยยืนยันว่าข้อความจากร่างและค่าทดลองอยู่ใน PDF และ XML ของ DOCX ที่ดาวน์โหลดผ่าน Service การตรวจนี้ครอบคลุมเนื้อหาไฟล์ ยังไม่มีผลเทียบตำแหน่งใน Microsoft Word
+- ตรวจการเปลี่ยนสิทธิ์ระหว่างพิมพ์ในเบราว์เซอร์โดยจำลองคำตอบของ Service เมื่อสิทธิ์อ่านหาย หน้ากู้ข้อความแสดงเฉพาะข้อความที่เพิ่งป้อนและปิดเอกสารเดิม ผลอ้างอิงนี้อยู่ในขอบเขตชุดพัฒนา Git
+
 ## 0.5.2 prerelease verification — 2026-10-27
 
 ชุดเตรียมใหม่: Core/Service0.5.2 และ FlowDocMake0.3.1 ยังไม่ tag/push/release/install
