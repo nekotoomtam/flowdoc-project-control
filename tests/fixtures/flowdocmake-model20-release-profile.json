@@ -1,0 +1,10 @@
+{
+  "id": "flowdocmake",
+  "version": "0.4.0",
+  "supported": {
+    "service": "0.6.1",
+    "core": "0.6.1",
+    "coreArtifactSha256": "024dd582926e35fdd3b8362c7eae81a81ded45000dc255799485c22c189ae27b"
+  },
+  "corePackageFilesSha256": "95c5c3d9116d37b512abe193d161f8a4737efa1f7e51a790ccde3ecb1fed719e"
+}
